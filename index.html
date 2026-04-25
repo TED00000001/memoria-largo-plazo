@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Memory - Organizador Académico</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Diseño de una sola columna centrada */
+        .main-column {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .header-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .logo-estudio {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; color: var(--text-main); }
+        p.subtitle { color: var(--text-muted); margin: 5px 0 0; }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        
+        label { font-size: 0.875rem; font-weight: 600; color: var(--text-main); }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            ring: 2px solid var(--primary);
+        }
+
+        .full-width { grid-column: span 2; }
+
+        button.btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button.btn-add:hover { background: var(--primary-hover); }
+
+        /* Estilos de la Lista de Repasos */
+        .repaso-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 15px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .repaso-item:hover { transform: translateY(-2px); }
+
+        .info-curso h3 { margin: 0 0 5px; font-size: 1.1rem; }
+        .info-curso p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+
+        .timeline-container {
+            grid-column: span 2;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .milestone {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            min-width: 80px;
+        }
+
+        .milestone.active {
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            border: 1px solid #bbf7d0;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-inputs { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-column">
+        <header class="header-card">
+            <img src="signo/estudio.jpg" alt="Perfil" class="logo-estudio" onerror="this.src='https://via.placeholder.com/80'">
+            <h1>Organizador de Repasos</h1>
+            <p class="subtitle">Ruta de consolidación a 6 meses</p>
+        </header>
+
+        <section class="form-card">
+            <form id="rep-form">
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Curso</label>
+                        <select id="f-curso" required>
+                            <option value="JavaScript Avanzado">JavaScript Avanzado</option>
+                            <option value="Marcos de Desarrollo Web">Marcos de Desarrollo Web</option>
+                            <option value="Lenguajes de Programación">Lenguajes de Programación</option>
+                            <option value="Herramientas de Prototipado">Herramientas de Prototipado</option>
+                            <option value="Seguridad Informática">Seguridad Informática</option>
+                            <option value="Comunicación Efectiva">Comunicación Efectiva</option>
+                            <option value="Ruta Laboral">Ruta Laboral</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Fecha de Inicio</label>
+                        <input type="date" id="f-fecha" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Tema o Módulo</label>
+                        <input type="text" id="f-tema" placeholder="Ej: Hooks en React o ISO 27001" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">Registrar nueva ruta de aprendizaje</button>
+            </form>
+        </section>
+
+        <div id="lista-repasos">
+            </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('rep-form');
+        const container = document.getElementById('lista-repasos');
+        let database = JSON.parse(localStorage.getItem('utp_repasos')) || [];
+
+        const intervalos = [
+            { label: '1 Día', d: 1 },
+            { label: '3 Días', d: 3 },
+            { label: '1 Sem.', d: 7 },
+            { label: '1 Mes', d: 30 },
+            { label: '3 Meses', d: 90 },
+            { label: '6 Meses', d: 180 }
+        ];
+
+        function calcularFecha(base, dias) {
+            let d = new Date(base);
+            d.setDate(d.getDate() + dias + 1);
+            return d;
+        }
+
+        function render() {
+            container.innerHTML = '';
+            const hoy = new Date();
+            
+            database.sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+
+            database.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'repaso-item';
+                
+                let timelineHTML = '';
+                intervalos.forEach(inter => {
+                    const fRepaso = calcularFecha(item.fecha, inter.d);
+                    const esPasado = fRepaso < hoy;
+                    timelineHTML += `
+                        <div class="milestone ${esPasado ? '' : 'active'}">
+                            <strong>${inter.label}</strong><br>
+                            ${fRepaso.toLocaleDateString('es-PE', {day:'2-digit', month:'short'})}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="info-curso">
+                        <h3>${item.curso}</h3>
+                        <p><strong>Tema:</strong> ${item.tema}</p>
+                        <p>Iniciado el ${new Date(item.fecha).toLocaleDateString('es-PE')}</p>
+                    </div>
+                    <div>
+                        <button class="btn-delete" onclick="eliminar(${idx})">Eliminar</button>
+                    </div>
+                    <div class="timeline-container">
+                        ${timelineHTML}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            database.push({
+                curso: document.getElementById('f-curso').value,
+                fecha: document.getElementById('f-fecha').value,
+                tema: document.getElementById('f-tema').value
+            });
+            localStorage.setItem('utp_repasos', JSON.stringify(database));
+            render();
+            form.reset();
+        });
+
+        window.eliminar = i => {
+            database.splice(i, 1);
+            localStorage.setItem('utp_repasos', JSON.stringify(database));
+            render();
+        };
+
+        // Set fecha de hoy por defecto
+        document.getElementById('f-fecha').valueAsDate = new Date();
+        render();
+    </script>
+</body>
+</html>
